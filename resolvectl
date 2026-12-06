@@ -36,7 +36,7 @@ case "$command_name" in
             cat /etc/resolv.conf
         fi
         ;;
-    flush-caches|reset-server-features|reset-statistics)
+    flush-caches|reset-server-features|reset-statistics|default-route)
         # These are systemd-resolved operations and have no openresolv equivalent.
         exit 0
         ;;
