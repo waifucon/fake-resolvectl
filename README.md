@@ -2,8 +2,7 @@
 
 `fake-resolvectl` provides a small compatibility wrapper for applications that
 expect `resolvectl` on systems without systemd-resolved. It translates common
-DNS configuration commands to openresolv's `resolvctl` command, or to
-`resolvconf` when `resolvctl` is unavailable.
+DNS configuration commands to openresolv's `resolvconf` command.
 
 ## Installation
 
@@ -14,8 +13,7 @@ For example:
 sudo install -m 0755 resolvectl /usr/local/bin/resolvectl
 ```
 
-The backend is selected automatically. Set `RESOLVCTL_BACKEND` when the
-openresolv command is in a non-standard location.
+The wrapper always uses `resolvconf` as its backend.
 
 ## Supported commands
 

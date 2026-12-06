@@ -2,22 +2,15 @@
 # A small resolvectl compatibility wrapper for systems using openresolv.
 set -euo pipefail
 
-backend="${RESOLVCTL_BACKEND:-}"
+backend="$(command -v resolvconf 2>/dev/null || true)"
 if [[ -z "$backend" ]]; then
-    backend="$(command -v resolvctl 2>/dev/null || true)"
-fi
-if [[ -z "$backend" ]]; then
-    backend="$(command -v resolvconf 2>/dev/null || true)"
-fi
-if [[ -z "$backend" ]]; then
-    printf '%s\n' 'resolvectl: neither resolvctl nor resolvconf was found' >&2
+    printf '%s\n' 'resolvectl: resolvconf was not found' >&2
     exit 127
 fi
 
 usage() {
     cat >&2 <<'EOF'
 Usage: resolvectl [status|dns LINK SERVER...|domain LINK DOMAIN...|revert LINK|flush-caches]
-Environment: RESOLVCTL_BACKEND may specify the openresolv command explicitly.
 EOF
 }
 
